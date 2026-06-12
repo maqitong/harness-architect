@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{PROJECT_NAME}} · Harness 速查卡</title>
+<style>
+  :root{
+    --ink:#1a1d27; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#0f62fe; --warn:#b42318; --bg:#f7f8fa;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       color:var(--ink); background:var(--bg); padding:24px; font-size:13px; line-height:1.55}
+  .sheet{max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line);
+         border-radius:12px; overflow:hidden}
+  header{display:flex; align-items:center; gap:12px; padding:18px 24px;
+         border-bottom:2px solid var(--ink)}
+  header h1{font-size:20px; letter-spacing:.5px}
+  .badge{font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px;
+         background:var(--accent); color:#fff}
+  .badge.gray{background:#eef1f5; color:var(--ink)}
+  header .meta{margin-left:auto; color:var(--muted); font-size:11px; text-align:right}
+  .grid{display:grid; grid-template-columns:1fr 1fr}
+  .card{padding:16px 24px; border-bottom:1px solid var(--line)}
+  .card:nth-child(odd){border-right:1px solid var(--line)}
+  .card h2{font-size:12px; text-transform:uppercase; letter-spacing:1.5px;
+           color:var(--muted); margin-bottom:10px}
+  table{width:100%; border-collapse:collapse}
+  td,th{padding:5px 8px; text-align:left; border-bottom:1px dashed var(--line);
+        vertical-align:top}
+  th{font-size:11px; color:var(--muted); font-weight:600}
+  code{font-family:ui-monospace,Consolas,monospace; font-size:12px; background:var(--bg);
+       padding:1px 6px; border-radius:4px}
+  .flow li,.warn li{margin:6px 0 6px 4px; list-style:none; padding-left:16px; position:relative}
+  .flow li::before{content:"▸"; position:absolute; left:0; color:var(--accent)}
+  .warn li::before{content:"!"; position:absolute; left:3px; color:var(--warn); font-weight:800}
+  .wide{grid-column:1 / -1; border-right:none !important}
+  pre.arch{background:var(--ink); color:#e7eaf2; padding:14px; border-radius:8px;
+           font-size:11.5px; overflow-x:auto}
+  footer{padding:12px 24px; color:var(--muted); font-size:11px; display:flex;
+         gap:18px; flex-wrap:wrap}
+  @media print{
+    body{background:#fff; padding:0}
+    .sheet{border:none; border-radius:0; max-width:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <h1>{{PROJECT_NAME}}</h1>
+    <span class="badge">Level {{LEVEL}}</span>
+    <span class="badge gray">{{DOMAIN}}</span>
+    <div class="meta">harness-architect 装机 · {{DATE}}<br>{{STACK}}</div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>命令速查 · 干什么敲什么</h2>
+      <table>
+        <tr><th>场景</th><th>命令</th></tr>
+        {{CMD_ROWS}}
+        <!-- 行格式：<tr><td>跑测试</td><td><code>pytest -q</code></td></tr> -->
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>工作流 · 什么时候做什么</h2>
+      <ul class="flow">
+        <li>开始新任务 → 先 <code>/clear</code></li>
+        <li>大改动 → 先进 Plan Mode（Shift+Tab）让 AI 出方案再动手</li>
+        <li>AI 改完 → 让它自己跑 <code>{{VERIFY_CMD}}</code> 再收货</li>
+        <li>同一问题纠正 2 次没对 → <code>/clear</code> 重开 + 更精确描述</li>
+        <li>会话变长变笨 → 上下文用到六成就 <code>/clear</code></li>
+        <li>AI 犯了新错 → 说"把这个教训写进 CLAUDE.md"</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>已装清单</h2>
+      <table>
+        <tr><th>东西</th><th>位置</th></tr>
+        {{INSTALLED_ROWS}}
+        <!-- 行格式：<tr><td>lint hook</td><td><code>.claude/settings.json</code></td></tr> -->
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>警戒信号 · 出现就停</h2>
+      <ul class="warn">
+        <li>CLAUDE.md 超过 {{CLAUDE_MD_LIMIT}} 行 → 该修剪了</li>
+        <li>AI 反复忽略同一条规则 → 删掉或转成 hook</li>
+        <li>同一个 bug 改 3 次没好 → 大概率是设计问题</li>
+        <li>根目录冒出一堆 TODO/Plan.md → 该归档了</li>
+        {{CUSTOM_WARNING_ROWS}}
+      </ul>
+    </section>
+
+    {{ARCH_SECTION}}
+    <!-- Level 3+ 才保留本区块（L1/L2 整段删除，含本注释）：
+    <section class="card wide">
+      <h2>架构图</h2>
+      <pre class="arch">{{ARCH_DIAGRAM}}</pre>
+    </section>
+    -->
+  </div>
+
+  <footer>
+    <span>📓 笔记与依据：<code>.claude/HARNESS_NOTES.md</code></span>
+    <span>🎓 想知道为什么这么配：对 Claude 说"为什么……"</span>
+    <span>🩺 定期体检：对 Claude 说"review 我的 harness"</span>
+  </footer>
+</div>
+</body>
+</html>
