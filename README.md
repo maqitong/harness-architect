@@ -18,8 +18,9 @@
 1. 分析你的项目 → 输出一份 `HARNESS_PLAN.md` 方案报告
 2. 回答"为什么这么推荐" → 教学模式，深挖每条推荐的依据
 3. 体检现有项目 → 找出已经做对的、做错的、该改的
-4. **装机模式（v6 新增）**：不想学？说"直接帮我配好"——三个问题后直接生成
+4. **装机模式（v6 新增）**：不想学？敲 `/harness-init`——三个问题后直接生成
    CLAUDE.md + hooks + 可打印速查卡 + 配置笔记，装完实测验证
+   （**只能命令启动**，对话里说"装机"不会执行，防止误触发写文件）
 
 **不干这些**：
 - 不写业务代码
@@ -95,12 +96,12 @@ skill 会扫你的现有文件，给三段诊断：**做对了什么 / 做错了
 
 ### 模式 D：装机模式（直接配好，v6 新增）
 
-你说：
-- "别讲原理，直接帮我把这个项目配好"
-- "harness init" / "装机"
-- "新项目，帮我把 AI 协作环境装上"
+**唯一入口：敲 `/harness-init` 命令**（安装方法见下方"文件结构"一节）。
 
-skill 会：静默扫描项目 → 只问 3 个问题 → 给你一张"将要装什么"的清单（确认一次）→
+这是四个模式里唯一会写文件的，所以**不通过语义触发**——你在对话里说"装机""直接配好"，
+skill 只会告诉你怎么敲命令，不会动手。显式开关，杜绝误触发。
+
+`/harness-init` 后的流程：静默扫描项目 → 只问 3 个问题 → 一张"将要装什么"的清单（确认一次）→
 直接生成 CLAUDE.md、lint hook、`.claude/HARNESS_NOTES.md`（配置笔记）、
 `.claude/harness-cheatcard.html`（可打印速查卡）→ 实测 hook 真的能跑。
 
@@ -154,7 +155,8 @@ harness-architect/
     └── harness-init.md                   # 可选 /harness-init 命令文件
 ```
 
-**想要 `/harness-init` 一键入口？**（可选）把 `extras/harness-init.md` 复制到：
+**使用装机模式必须先安装 `/harness-init` 命令**（它是装机的唯一入口）。
+把 `extras/harness-init.md` 复制到：
 
 ```powershell
 # 项目级（只在本项目可用）
@@ -170,7 +172,8 @@ cp extras/harness-init.md .claude/commands/
 cp extras/harness-init.md ~/.claude/commands/
 ```
 
-之后在任何对话敲 `/harness-init` 直接进装机模式。不装也行——对 Claude 说"装机"效果一样。
+之后在任何对话敲 `/harness-init` 进装机模式。**不复制命令文件就无法使用装机模式**——
+对话里说"装机"只会得到引导提示，不会执行（这是刻意设计：写文件的模式必须显式启动）。
 
 ---
 
@@ -219,9 +222,10 @@ harness 不是一次性产品。skill 输出的方案末尾会列"修剪信号 +
 A：能。说"review 一下我的 harness"或"我项目已有 CLAUDE.md 帮我看看"会进体检模式。
 
 **Q：装机模式会乱改我的文件吗？**
-A：不会。三条保险：① 动手前给你一张"将创建/修改什么"的清单，确认后才执行；
-② 只碰 harness 文件（CLAUDE.md、.claude/ 下的配置和笔记），绝不碰业务代码；
-③ 已有的 CLAUDE.md / settings.json 走合并不覆盖，改了什么都记在 HARNESS_NOTES.md。
+A：不会。四条保险：① 只能 `/harness-init` 命令显式启动，对话里说"装机"不会触发执行；
+② 动手前给你一张"将创建/修改什么"的清单，确认后才执行；
+③ 只碰 harness 文件（CLAUDE.md、.claude/ 下的配置和笔记），绝不碰业务代码；
+④ 已有的 CLAUDE.md / settings.json 走合并不覆盖，改了什么都记在 HARNESS_NOTES.md。
 
 **Q：skill 推的某条我不想做行吗？**
 A：行。skill 的推荐是建议，不是命令。但建议先在教学模式问"为什么推这条"，看看依据。

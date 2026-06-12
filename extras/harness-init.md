@@ -13,6 +13,7 @@ description: 一键进入 harness-architect 装机模式：扫描项目 → 3 �
    .claude/harness-cheatcard.html
 5. 实测验证 hook 生效，汇报 + 贴墙三习惯
 
-红线：只碰 harness 文件，绝不碰业务代码；已有文件合并不覆盖；不讲原理（依据记入笔记）。
+红线：本命令是装机模式的**唯一入口**（对话语义不触发装机）；只碰 harness 文件，
+绝不碰业务代码；已有文件合并不覆盖；不讲原理（依据记入笔记）。
 
 补充要求：$ARGUMENTS

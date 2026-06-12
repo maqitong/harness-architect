@@ -8,6 +8,9 @@
 
 ## 红线（执行前必读）
 
+0. **唯一入口：`/harness-init` 显式命令**。语义触发（用户在对话里说"装机 / 直接配好"）
+   **一律不进入本模式**——只告知用户敲 `/harness-init`，未安装命令文件的给出复制命令
+   （`extras/harness-init.md` → `.claude/commands/`），并提供模式 A 作为替代
 1. **只创建/修改 harness 文件**：`CLAUDE.md`、`.claude/settings.json`、`.claude/rules/**`、
    `.claude/HARNESS_NOTES.md`、`.claude/harness-cheatcard.html`。
    **绝不碰业务代码、CI 配置、git 配置**
